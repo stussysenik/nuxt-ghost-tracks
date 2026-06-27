@@ -1,0 +1,60 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv venv
+      - run: uv pip install -e . pytest httpx
+      - name: Unit + API tests (offline, deterministic)
+        run: uv run pytest -q
+      - name: End-to-end + determinism
+        run: uv run python scripts/verify_e2e.py
+
+  contract-drift:
+    # The committed openapi.json is the single source of truth. Regenerate the
+    # schema and the TypeScript client; fail if either drifts from the commit.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Regenerate OpenAPI schema
+        working-directory: backend
+        run: |
+          uv venv
+          uv pip install -e .
+          uv run python scripts/dump_openapi.py
+      - name: Regenerate TypeScript client
+        run: npx -y openapi-typescript@7 backend/openapi.json -o app/types/api.d.ts
+      - name: Fail on contract drift
+        run: |
+          git diff --exit-code -- backend/openapi.json app/types/api.d.ts \
+            || (echo "::error::Contract drift. Run scripts/dump_openapi.py and npm run gen:api, then commit." && exit 1)
+
+  web-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run typecheck
+      - run: npm run build
+
+  # NOTE: Swift client drift is gated in the swift-ghost-tracks repo's own CI,
+  # which regenerates from this same committed openapi.json via
+  # swift-openapi-generator and fails on diff.

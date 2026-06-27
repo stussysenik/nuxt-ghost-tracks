@@ -1,0 +1,25 @@
+{
+  "name": "nuxt-ghost-tracks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "gen:api": "openapi-typescript backend/openapi.json -o app/types/api.d.ts"
+  },
+  "dependencies": {
+    "maplibre-gl": "^4.7.1",
+    "nuxt": "3.14.1592",
+    "openapi-fetch": "^0.13.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@types/geojson": "^7946.0.14",
+    "openapi-typescript": "^7.4.0",
+    "vue-tsc": "^2.1.0"
+  }
+}

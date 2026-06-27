@@ -1,0 +1,23 @@
+# Local Postgres + PostGIS for Ghost Tracks (production-parity persistence).
+# The backend runs without this for dev/tests (in-process store); set
+# GHOST_DATABASE_URL to the URL below to use Postgres.
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: ghost
+      POSTGRES_PASSWORD: ghost
+      POSTGRES_DB: ghosttracks
+    ports:
+      - "5432:5432"
+    volumes:
+      - ghost_pgdata:/var/lib/postgresql/data
+      - ./app/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ghost -d ghosttracks"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  ghost_pgdata:

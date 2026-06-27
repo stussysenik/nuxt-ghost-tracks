@@ -1,0 +1,38 @@
+[project]
+name = "ghost-tracks-backend"
+version = "0.1.0"
+description = "Ghost Tracks route-generation engine and API (server-side IP)."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "shapely>=2.0",
+    "networkx>=3.2",
+    "scipy>=1.11",
+    "numpy>=1.26",
+    "gpxpy>=1.6",
+    "svg.path>=6.3",
+]
+
+[project.optional-dependencies]
+# Heavy native + network-dependent OSM stack. Only needed by the production
+# region-graph loader; the engine and tests run against an injected graph.
+osm = ["osmnx>=1.9"]
+# Postgres/PostGIS persistence driver (production). Dev/tests use in-process store.
+postgres = ["psycopg[binary]>=3.1"]
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
