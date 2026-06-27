@@ -152,6 +152,33 @@ route along real edges → score the routed path against the target with **discr
 Fréchet distance** plus a backtracking/overlap penalty → return the ranked
 candidates.
 
+### Why the engine is Python and not JS/TS
+
+Not language theology — **ecosystem**. The engine isn't an HTTP app, it's a
+computational-geometry + graph-routing kernel, and every load-bearing piece of
+it rests on Python's scientific/geospatial stack:
+
+| Job in the engine | Python lib | Mature JS/TS equivalent? |
+|-------------------|-----------|--------------------------|
+| Street-graph ingestion from OpenStreetMap | `osmnx` | **None.** No JS port exists. |
+| Shortest-path routing on the street graph | `networkx` | Partial (`graphology`/`ngraph`) — no OSM integration, weaker algorithms. |
+| Nearest-node snapping (spatial index) | `scipy` KD-tree | **None** at scipy's maturity. |
+| Vectorized geometry / projection math | `numpy` | Hand-rolled loops; no real ndarray equivalent. |
+| Geometry predicates & ops | `shapely` (GEOS) | `turf.js` covers *some* ops, not the full set. |
+
+A JS/TS rewrite is technically possible (every language is Turing-complete) but
+is a **non-starter in practice**: it means reimplementing OSM ingestion, graph
+routing, a spatial index, and the numeric core from scratch, in an ecosystem
+with no mature equivalents — i.e. rebuilding the entire IP, the hard and
+defensible part, for **zero product gain** and large risk.
+
+So the split is deliberate, and **JS/TS is very much used — on the client.** TS
+runs where it shines (the Nuxt SPA / future PWA, fully typed against the
+generated contract); Python runs where the libraries are (the engine). The thin
+FastAPI layer already exposes a language-neutral OpenAPI contract, so the web
+client gets end-to-end type safety without the engine needing to be TS. Wanting
+a "native web feel" (PWA) is a **frontend** concern and changes nothing here.
+
 ### API surface
 
 | Method | Path | Purpose |

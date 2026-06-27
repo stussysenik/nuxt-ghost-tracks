@@ -7,6 +7,7 @@ optional ``[osm]`` extra.
 from __future__ import annotations
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import router
 from app.config import Settings, get_settings
@@ -36,6 +37,12 @@ def create_app(
         graph_provider = make_osmnx_provider(settings)
 
     app = FastAPI(title=API_TITLE, version=API_VERSION, description=API_DESCRIPTION)
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origin_regex=settings.cors_allow_origin_regex,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
     app.state.settings = settings
     app.state.store = store
     app.state.service = GenerationService(store, graph_provider, settings)

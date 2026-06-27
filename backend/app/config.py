@@ -44,6 +44,13 @@ class Settings(BaseSettings):
     # for ranking, never for hard exclusion.
     overlap_penalty_m: float = 1500.0
 
+    # --- CORS ----------------------------------------------------------------
+    # The browser client is served from a different origin (the Nuxt dev server
+    # or the static PWA host) than the API, so the engine must opt it in. The
+    # default allows any localhost port for local dev; set
+    # GHOST_CORS_ALLOW_ORIGIN_REGEX to the deployed web origin in production.
+    cors_allow_origin_regex: str = r"https?://(localhost|127\.0\.0\.1)(:\d+)?"
+
     # --- Mode 2 --------------------------------------------------------------
     near_me_radius_m: float = 3000.0
     # Above this Fréchet error (meters) a Mode 2 best match is flagged low fidelity.
