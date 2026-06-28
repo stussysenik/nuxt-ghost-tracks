@@ -1,0 +1,10 @@
+{
+  "id": "letter_o",
+  "tier": 1,
+  "description": "Letter O — oval approximation (8-point polygon)",
+  "input": {
+    "kind": "strokes",
+    "strokes": [[[5,0],[8,1],[10,4],[9,7],[6,9],[3,9],[0,7],[1,4],[4,1],[5,0]]]
+  },
+  "expected": {"recognizable": true}
+}

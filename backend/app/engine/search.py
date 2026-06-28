@@ -31,6 +31,7 @@ class SearchParams:
     overlap_penalty_m: float
     low_fidelity_threshold_m: float
     frechet_points: int = 64
+    near_me_radius_m: float = 3000.0
 
 
 def _candidate_centers(index: GraphIndex, node_ids: list, n: int) -> list:

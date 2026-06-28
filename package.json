@@ -9,7 +9,10 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
-    "gen:api": "openapi-typescript backend/openapi.json -o app/types/api.d.ts"
+    "gen:api": "openapi-typescript backend/openapi.json -o app/types/api.d.ts",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint . --fix",
+    "check": "pnpm run lint && pnpm run typecheck"
   },
   "dependencies": {
     "maplibre-gl": "^4.7.1",
@@ -19,6 +22,7 @@
   },
   "devDependencies": {
     "@types/geojson": "^7946.0.14",
+    "oxlint": "^0.15.0",
     "openapi-typescript": "^7.4.0",
     "vue-tsc": "^2.1.0"
   }

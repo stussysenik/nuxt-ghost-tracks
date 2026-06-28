@@ -1,0 +1,10 @@
+{
+  "id": "ghost",
+  "tier": 2,
+  "description": "Ghost — rounded blob body with wavy bottom (Pac-Man ghost silhouette)",
+  "input": {
+    "kind": "strokes",
+    "strokes": [[[5,10],[7,9],[9,7],[9,4],[8,2],[7,1],[6,2.5],[5,1],[4,2.5],[3,1],[2,2],[1,4],[1,7],[3,9],[5,10]]]
+  },
+  "expected": {"recognizable": true}
+}

@@ -1,0 +1,10 @@
+{
+  "id": "square",
+  "tier": 0,
+  "description": "Closed square primitive",
+  "input": {
+    "kind": "strokes",
+    "strokes": [[[0,0],[10,0],[10,10],[0,10],[0,0]]]
+  },
+  "expected": {"recognizable": true}
+}

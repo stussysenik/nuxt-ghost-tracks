@@ -1,0 +1,10 @@
+{
+  "id": "letter_l",
+  "tier": 1,
+  "description": "Letter L — vertical stroke down then horizontal right",
+  "input": {
+    "kind": "strokes",
+    "strokes": [[[0,8],[0,0],[5,0]]]
+  },
+  "expected": {"recognizable": true}
+}

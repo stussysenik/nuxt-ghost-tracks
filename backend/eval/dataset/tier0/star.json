@@ -1,0 +1,10 @@
+{
+  "id": "star",
+  "tier": 0,
+  "description": "5-pointed star (outer r=5, inner r=2, centre 5,5)",
+  "input": {
+    "kind": "strokes",
+    "strokes": [[[5.0,10.0],[3.824,6.618],[0.245,6.545],[3.098,4.382],[2.061,0.955],[5.0,3.0],[7.939,0.955],[6.902,4.382],[9.755,6.545],[6.176,6.618],[5.0,10.0]]]
+  },
+  "expected": {"recognizable": true}
+}

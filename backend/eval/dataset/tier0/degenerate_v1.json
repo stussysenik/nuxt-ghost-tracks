@@ -1,0 +1,10 @@
+{
+  "id": "degenerate_v1",
+  "tier": 0,
+  "description": "Diagonal line known to produce near-identical V1 candidates (the shipped bug, captured as a regression fixture). Diversity ≈ 0 on V1 confirms the degeneracy baseline.",
+  "input": {
+    "kind": "strokes",
+    "strokes": [[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5]]]
+  },
+  "expected": {"recognizable": true}
+}

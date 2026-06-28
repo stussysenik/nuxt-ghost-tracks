@@ -17,8 +17,9 @@ from app.drawing.capture import (
     canonicalize_strokes,
     canonicalize_svg_path,
 )
-from app.engine.search import SearchParams, generate_mode1, generate_mode2
+from app.engine.search import SearchParams
 from app.engine.types import CanonicalPolyline
+from app.engine.variants import get_engine
 from app.jobs.store import JobStore
 
 GraphProvider = Callable[[GenerationRequest], nx.Graph]
@@ -42,6 +43,7 @@ def _search_params(req: GenerationRequest, settings: Settings) -> SearchParams:
     c = req.constraints
     lo = c.distance_min_m if c.distance_min_m is not None else settings.distance_band_min_m
     hi = c.distance_max_m if c.distance_max_m is not None else settings.distance_band_max_m
+    radius = c.radius_m if c.radius_m is not None else settings.near_me_radius_m
     return SearchParams(
         scales_m=settings.search_scales_m,
         rotations=settings.search_rotations,
@@ -51,6 +53,7 @@ def _search_params(req: GenerationRequest, settings: Settings) -> SearchParams:
         overlap_penalty_m=settings.overlap_penalty_m,
         low_fidelity_threshold_m=settings.low_fidelity_threshold_m,
         frechet_points=settings.resample_count,
+        near_me_radius_m=radius,
     )
 
 
@@ -71,16 +74,12 @@ class GenerationService:
                 raise GenerationError("no street graph available for the requested area")
             params = _search_params(req, self._settings)
 
-            if req.mode == Mode.anywhere:
-                candidates = generate_mode1(canonical, graph, params)
-            else:
+            if req.mode == Mode.near_me:
                 c = req.constraints
                 if c.user_lat is None or c.user_lon is None:
                     raise GenerationError("near_me mode requires user_lat and user_lon")
-                radius = c.radius_m if c.radius_m is not None else self._settings.near_me_radius_m
-                candidates = generate_mode2(
-                    canonical, graph, params, c.user_lat, c.user_lon, radius
-                )
+            engine = get_engine()
+            candidates = engine.generate(canonical, req.mode, req.constraints, params, graph)
 
             if not candidates:
                 raise GenerationError(
