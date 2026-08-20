@@ -1,0 +1,12 @@
+{
+  "id": "blank_raster",
+  "tier": 3,
+  "description": "Blank white image \u2014 should be rejected (empty-drawing error)",
+  "input": {
+    "kind": "image",
+    "image_b64": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAAAAACPAi4CAAAAfUlEQVRYCaXBAQEAAACCIP0/2kYExsf4GB/jY3yMj/ExPsbH+Bgf42N8jI/xMT7Gx/gYH+NjfIyP8TE+xsf4GB/jY3yMj/ExPsbH+Bgf42N8jI/xMT7Gx/gYH+NjfIyP8TE+xsf4GB/jY3yMj/ExPsbH+Bgf42N8jI/xMT4DD3BAAfMaGy4AAAAASUVORK5CYII="
+  },
+  "expected": {
+    "recognizable": false
+  }
+}

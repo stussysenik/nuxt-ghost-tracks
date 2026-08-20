@@ -25,10 +25,10 @@ only "done" when the scoreboard says it beat the board.
 
 ## 4. Image ingestion (capability: image-ingestion)
 
-- [ ] 4.1 `backend/app/drawing/image.py`: decode → grayscale → branch (Canny+contour vs. Zhang–Suen skeleton) → ordered multi-stroke trace → `list[stroke]`
-- [ ] 4.2 Feed strokes into existing `points_from_strokes`/`normalize`; blank/uniform image → `EmptyDrawingError`
-- [ ] 4.3 Accept image input at the capture front door without changing response DTOs (new request field only)
-- [ ] 4.4 Add tier-3 raster fixtures to the dataset; tests: deterministic vectorization (byte-identical), line-art centerline (not double-outline), multi-component ordering, blank-image rejection
+- [x] 4.1 `backend/app/drawing/image.py`: decode → grayscale → branch (Canny+contour vs. Zhang–Suen skeleton) → ordered multi-stroke trace → `list[stroke]`
+- [x] 4.2 Feed strokes into existing `points_from_strokes`/`normalize`; blank/uniform image → `EmptyDrawingError`
+- [x] 4.3 Accept image input at the capture front door without changing response DTOs (new request field only)
+- [x] 4.4 Add tier-3 raster fixtures to the dataset; tests: deterministic vectorization (byte-identical), line-art centerline (not double-outline), multi-component ordering, blank-image rejection
 
 ## 5. V2 — Fréchet-constrained map-matching (capability: route-generation)
 

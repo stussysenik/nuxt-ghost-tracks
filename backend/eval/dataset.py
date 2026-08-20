@@ -28,6 +28,7 @@ class FixtureInput:
     kind: str
     strokes: list[list[tuple[float, float]]] | None = None
     path: str | None = None
+    image_b64: str | None = None
 
 
 @dataclass
@@ -54,7 +55,12 @@ def load_fixture(path: Path) -> Fixture:
         id=data["id"],
         tier=int(data["tier"]),
         description=data.get("description", ""),
-        input=FixtureInput(kind=inp["kind"], strokes=strokes, path=inp.get("path")),
+        input=FixtureInput(
+            kind=inp["kind"],
+            strokes=strokes,
+            path=inp.get("path"),
+            image_b64=inp.get("image_b64"),
+        ),
         expected=FixtureExpected(recognizable=bool(data["expected"]["recognizable"])),
     )
 

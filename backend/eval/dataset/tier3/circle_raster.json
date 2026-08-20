@@ -1,0 +1,12 @@
+{
+  "id": "circle_raster",
+  "tier": 3,
+  "description": "Filled circle \u2014 raster, contour path",
+  "input": {
+    "kind": "image",
+    "image_b64": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAAAAACPAi4CAAABBUlEQVRYCaXBSXIEIQDAMPv/j3ZuAXp6oQrJOGOcMc4YZ4wzxhnjjHHGOGOcMc4YZ4x3xivjiUzigXFPLuKWcUduxA3jlzyIH8YPeRRXxpW8iAvjQl7FyljJh1gYK/kQC2Mhn2JmLORTzIyZbIiJMZMNMTEmsiUGYyJbYjAmsiUGYyJbYjAmsiUGYyJbYjAG2RT/jIlsicGYyJYYjIlsicGYyJYYjIlsicGYyJYYjJlsiIkxkw0xMRbyKWbGQj7FzFjJh1gYK/kQC+NCXsXKuJIXcWH8kEdxZfySB/HDuCM34oZxTy7ilvFEJvHAeGe8Ms4YZ4wzxhnjjHHGOGOcMc4YZ4wzf3VkaQGwKr+IAAAAAElFTkSuQmCC"
+  },
+  "expected": {
+    "recognizable": true
+  }
+}

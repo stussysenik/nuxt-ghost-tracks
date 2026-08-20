@@ -1,0 +1,12 @@
+{
+  "id": "multicomponent_raster",
+  "tier": 3,
+  "description": "Two disconnected filled squares \u2014 multi-component ordering test",
+  "input": {
+    "kind": "image",
+    "image_b64": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAAAAACPAi4CAAAArklEQVRYCaXBwQnAMADEMHv/od1AoP9wkrExNsbG2Bgb45ArnhmHXPHMOOSKZ8YhVzwzDrnimXHIFc+MQ654ZhxyxTNjY2yMjbExNsbG2BgbY2NsjI2xMTbGxtgYG2NjbIyNsTE2xsbYGBtjY2yMjbExNsbG2Bgb44Fc8TMeyBU/44Fc8TMeyBU/44Fc8TMeyBU/44Fc8TMeyBU/Y2NsjI2xMTbGxtgYG2NjbIzNBzBCUAH8UExCAAAAAElFTkSuQmCC"
+  },
+  "expected": {
+    "recognizable": true
+  }
+}

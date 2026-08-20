@@ -36,6 +36,12 @@ def canonical_from_request(req: GenerationRequest, resample_count: int) -> Canon
         if not any(strokes):
             raise EmptyDrawingError("no stroke points provided")
         return canonicalize_strokes(strokes, resample_count)
+    if d.kind.value == "image":
+        if not d.image_b64:
+            raise EmptyDrawingError("no image data provided")
+        from app.drawing.image import vectorize_image  # lazy: cv2/skimage are optional
+        strokes = vectorize_image(d.image_b64)
+        return canonicalize_strokes(strokes, resample_count)
     return canonicalize_svg_path(d.path or "", resample_count)
 
 

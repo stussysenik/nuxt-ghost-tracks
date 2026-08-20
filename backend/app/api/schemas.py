@@ -26,6 +26,7 @@ class JobStatus(str, Enum):
 class DrawingKind(str, Enum):
     strokes = "strokes"
     svg = "svg"
+    image = "image"
 
 
 class Point(BaseModel):
@@ -39,6 +40,8 @@ class Drawing(BaseModel):
     strokes: list[list[Point]] | None = None
     # Present when kind == svg: an SVG path `d` string.
     path: str | None = None
+    # Present when kind == image: base64-encoded raster image (PNG/JPEG).
+    image_b64: str | None = None
 
 
 class Constraints(BaseModel):
